@@ -33,7 +33,7 @@ main :: proc() {
 		result := rl.GuiButton({BUFFER, BUFFER, 150, 50}, "Open folder")
 		if result == 1 do change_dir_window_open = true
 
-		change_dir_window(&change_dir_window_open, &files)
+		change_dir_window(&change_dir_window_open)
 
 		free_all(context.temp_allocator)
 	}
@@ -46,7 +46,7 @@ change_dir :: proc(path: string) {
 	if err != nil do fmt.panicf("got an error lil bro: %v", err)
 }
 
-change_dir_window :: proc(open: ^bool, files: ^[]os.File_Info) {
+change_dir_window :: proc(open: ^bool) {
 	if !open^ do return
 
 	window_rec := rl.Rectangle{BUFFER, BUFFER, f32(window_size.x) - BUFFER * 2, f32(window_size.y) - BUFFER * 2}
